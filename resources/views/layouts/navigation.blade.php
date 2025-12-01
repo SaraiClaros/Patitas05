@@ -271,21 +271,18 @@
         <a href="{{ route('notificaciones.index') }}"><img src="{{ asset('imagenes/notificaciones.png') }}"> Notificaciones</a>
         <a href="{{ route('mensajes.usuarios') }}"><img src="{{ asset('imagenes/comentario.png') }}"> Mensajes</a>
         <a href="{{ route('explorar') }}"><img src="{{ asset('imagenes/mundial.png') }}"> Explorar</a>
+        <a href="{{ route('mapa') }}"><img src="{{ asset('imagenes/mapa.png') }}"> Mapa</a>
+        <a href="{{ route('faq') }}"><img src="{{ asset('imagenes/faq.png') }}"> Preguntas Frecuentes</a>
 
         @auth
-            @if (Auth::user()->tipo_usuario === 'refugio')
-                <a href="{{ route('publicaciones.index') }}">
-                    <img src="{{ asset('icons/dog.png') }}"> Publicar mascota en adopción
-                </a>
-            @endif
-        @endauth
+        {{-- PANEL MÁS para todos los tipos que necesiten --}}
+        @if (Auth::user()->tipo_usuario === 'refugio' || Auth::user()->tipo_usuario === 'veterinaria')
+            <div class="sidebar-item">
+                <button id="moreBtn"><img src="{{ asset('imagenes/mas.png') }}"> Más</button>
 
-        @auth
-            @if (Auth::user()->tipo_usuario === 'veterinaria')
-                <div class="sidebar-item">
-                    <button id="moreBtn"><img src="{{ asset('imagenes/mas.png') }}"> Más</button>
-
-                    <div id="morePanel">
+                <div id="morePanel">
+                    {{-- SI ES VETERINARIA --}}
+                    @if (Auth::user()->tipo_usuario === 'veterinaria')
                         <h6>Expedientes</h6>
                         <a href="{{ route('duenos.index') }}">📋 Dueños</a>
                         <a href="{{ route('mascotas.index') }}">🐾 Mascotas</a>
@@ -299,9 +296,18 @@
                         <a href="{{ route('campanas.create') }}">📝 Publicar Campaña</a>
                         <a href="{{ route('solicitudes.index') }}">📨 Solicitudes</a>
                         <a href="{{ route('campanas.index') }}">📊 Control Campañas</a>
-                    </div>
+                    @endif
+
+                    {{-- SI ES REFUGIO --}}
+                    @if (Auth::user()->tipo_usuario === 'refugio')
+                        <hr>
+                        <h6>Refugio</h6>
+                        <a href="{{ route('mascotaAdopcion.create') }}">Publicar mascota en adopción</a>
+                        <a href="{{ route('mascotas.misMascotas') }}">📋 Mis Mascotas</a>
+                    @endif
                 </div>
-            @endif
+            </div>
+        @endif
         @endauth
 
         <a href="{{ route('profile.edit') }}"><img src="{{ asset('imagenes/usuario.png') }}"> Perfil</a>

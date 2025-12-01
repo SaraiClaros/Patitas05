@@ -19,6 +19,7 @@ use App\Http\Controllers\SeguirController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\MensajesController;
 use App\Notifications\NuevaActividadNotification;
+use App\Http\Controllers\SolicitudAdopcionController;
 use App\Livewire\Chat;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +32,16 @@ Route::get('/', function () {
 
 // Rutas protegidas por auth
 Route::middleware('auth')->group(function () {
+
+    Route::get('/faq', function () {
+    return view('faq');
+    })->name('faq');
+
+
+
+    Route::get('/mapa', function () {
+        return view('mapa');
+    })->name('mapa');
 
     // Perfil
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -73,24 +84,14 @@ Route::middleware('auth')->group(function () {
         ->name('campanas.publicacion');
     Route::resource('campanas', CampanaEsterilizacionController::class);
 
-    // Otras resources
-    Route::resource('consultas', ConsultaController::class);
-    Route::resource('vacunaciones', VacunacionController::class);
-    Route::resource('tratamientos', TratamientoController::class);
-    Route::resource('mascotas', MascotaController::class);
-    Route::resource('historial', HistorialMedicoController::class);
-    Route::resource('duenos', DuenoController::class);
-    Route::resource('solicitudes', SolicitudCEController::class);
+    
 
     // Notificaciones
 
 });
 
 // Adopción de mascotas
-Route::get('/adopta/crear', [MascotaAdopcionController::class, 'create'])->name('mascotaAdopcion.create');
-Route::post('/adopta/guardar', [MascotaAdopcionController::class, 'store'])->name('mascotaAdopcion.store');
-Route::get('/adopta', [MascotaAdopcionController::class, 'index'])->name('adopta.index');
-
+    
 // Búsqueda
 Route::get('/busqueda', [BusquedaController::class, 'index'])->name('busqueda');
 Route::get('/perfil/{user}', [PublicacionController::class, 'perfil'])->name('perfil.show');
@@ -117,5 +118,60 @@ Route::get('/buscar', [BusquedaController::class, 'index'])->name('buscar');
 Route::post('/buscar/guardar', [BusquedaController::class, 'guardar'])->name('buscar.guardar');
 Route::get('/busquedas/guardadas', [BusquedaController::class, 'misBusquedas'])->name('busqueda.guardadas');
 Route::delete('/busquedas/{id}', [BusquedaController::class, 'eliminar'])->name('busqueda.eliminar');
-// Requerido por Laravel auth
+
+
+
+// Rutas de Blanca
+
+Route::middleware(['auth'])->group(function () {
+
+    // PRIMERO lo estático
+    Route::get('/adopta/crear', [MascotaAdopcionController::class, 'create'])
+        ->name('mascotaAdopcion.create');
+
+    // LUEGO lo dinámico
+    Route::get('/adopta/{id}', [MascotaAdopcionController::class, 'show'])
+        ->name('adopta.show');
+
+    Route::post('/adopta/guardar', [MascotaAdopcionController::class, 'store'])
+        ->name('mascotaAdopcion.store');
+
+    Route::get('/adopta', [MascotaAdopcionController::class, 'index'])
+        ->name('adopta.index');
+});
+
+Route::middleware(['auth'])->group(function () {
+
+
+    Route::get('/mascotas/{id}/adoptar', [SolicitudAdopcionController::class, 'create'])
+        ->name('solicitudes.crear');
+    Route::post('/mascotas/{id}/adoptar', [SolicitudAdopcionController::class, 'store'])
+        ->name('solicitudes.store');
+    Route::get('/solicitudes', [SolicitudAdopcionController::class, 'index'])
+        ->name('solicitudes.index');
+});
+Route::middleware(['auth'])->group(function () {
+
+    Route::get('/mis-mascotas', [MascotaAdopcionController::class, 'misMascotas'])
+        ->name('mascotas.misMascotas');
+    Route::get('/mascotas/{id}/detalle', [MascotaAdopcionController::class, 'detalle'])
+        ->name('mascotas.detalle');
+    Route::get('/mascotas/{id}/solicitudes', [SolicitudAdopcionController::class, 'solicitudesPorMascota'])
+        ->name('solicitudes.porMascota');
+    Route::get('/solicitudes/{id}/ver', [SolicitudAdopcionController::class, 'ver'])
+        ->name('solicitudes.ver');
+    Route::put('/solicitudes/{id}/estado/{estado}', [SolicitudAdopcionController::class, 'actualizarEstado'])
+        ->name('solicitudes.actualizar');
+
+
+    Route::resource('consultas', ConsultaController::class);
+    Route::resource('vacunaciones', VacunacionController::class);
+    Route::resource('tratamientos', TratamientoController::class);
+    Route::resource('mascotas', MascotaController::class)->except(['show']);
+    Route::resource('historial', HistorialMedicoController::class);
+    Route::resource('duenos', DuenoController::class);
+    Route::resource('solicitudes', SolicitudCEController::class);
+});
+
+
 require __DIR__.'/auth.php';

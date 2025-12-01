@@ -7,7 +7,7 @@ return [
     | Default Filesystem Disk
     |--------------------------------------------------------------------------
     |
-    | Define cuál de los discos definidos abajo se usará por defecto.
+    | Selecciona cuál disco usar por defecto.
     |
     */
 
@@ -18,20 +18,20 @@ return [
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
-    | Aquí se configuran los distintos "discos" de almacenamiento.
+    | Se configuran los discos de almacenamiento disponibles.
     |
     */
 
     'disks' => [
 
-        // 📁 Local interno (no público)
+        // 📁 Local interno (no accesible públicamente)
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app'),
             'throw' => false,
         ],
 
-        // 🌐 Público (storage/app/public)
+        // 🌐 Público (storage/app/public → public/storage)
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
@@ -40,7 +40,7 @@ return [
             'throw' => false,
         ],
 
-        // ☁️ Clever Cloud Cellar (para publicaciones)
+        // ☁️ Clever Cloud — Publicaciones
         'ccs_publicaciones' => [
             'driver' => 's3',
             'key' => env('CELLAR_ADDON_KEY_ID'),
@@ -54,7 +54,7 @@ return [
             'throw' => false,
         ],
 
-        // ☁️ Clever Cloud Cellar (para chats)
+        // ☁️ Clever Cloud — Archivos de chat
         'ccs_chats' => [
             'driver' => 's3',
             'key' => env('CELLAR_ADDON_KEY_ID'),
@@ -68,7 +68,7 @@ return [
             'throw' => false,
         ],
 
-        // ☁️ (opcional) Clever Cloud genérico
+        // ☁️ Clever Cloud — Uso genérico
         'ccs' => [
             'driver' => 's3',
             'key' => env('CELLAR_ADDON_KEY_ID'),
@@ -84,12 +84,15 @@ return [
                 'CacheControl' => 'max-age=31536000, public',
             ],
         ],
+
     ],
 
     /*
     |--------------------------------------------------------------------------
     | Symbolic Links
     |--------------------------------------------------------------------------
+    |
+    | Enlaces simbólicos para exponer storage/app/public en /public/storage
     |
     */
 

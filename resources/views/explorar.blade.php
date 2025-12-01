@@ -8,15 +8,20 @@
 
     <div class="tarjetas-grid">
         <!-- Campañas de Esterilización -->
+        <a href="{{ route('campanas.publicacion') }}" style="text-decoration: none; color: inherit;">
         <div class="tarjeta">
             <div class="tarjeta-texto">
                 <h2>Campañas de Esterilización</h2>
                 <p>Participa en campañas locales para controlar la población y mejorar la vida de nuestras mascotas.</p>
             </div>
+
             <img src="{{ asset('imagenes/campana.jpg') }}" alt="Campañas de Esterilización">
         </div>
+    </a>
+
 
         <!-- Adopta una Mascota -->
+         
         <div class="tarjeta">
             <div class="tarjeta-texto">
                 <h2>Adopta una Mascota</h2>

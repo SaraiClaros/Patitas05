@@ -24,7 +24,8 @@ return new class extends Migration
             $table->string('estado_adopcion'); 
             $table->text('descripcion');
             $table->timestamps();
-        });
+            $table->unsignedBigInteger('usuario_id')->nullable();
+            $table->foreign('usuario_id')->references('id')->on('users')->onDelete('cascade');        });
     }
 
     /**

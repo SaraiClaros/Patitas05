@@ -1,7 +1,8 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Registrar Mascota en Adopción</title>
+@extends('layouts.navigation')
+
+@section('title', 'Mascota en adopcion')
+
+@section('content')
     <style>
     body {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -84,8 +85,7 @@
         <p style="color:green">{{ session('success') }}</p>
     @endif
 
-    <form action="{{ route('mascotas.store') }}" method="POST" enctype="multipart/form-data">
-
+    <form action="{{ route('mascotaAdopcion.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
         <div>
         <label>Nombre:</label><br>
@@ -184,5 +184,4 @@
         especieSelect.addEventListener('change', actualizarCampoRaza);
     });
 </script>
-</body>
-</html>
+@endsection

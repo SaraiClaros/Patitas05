@@ -1,22 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-    <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+@extends('layouts.navigation')
+
+@section('title', 'Mascotas en adopcion')
+
+@section('content')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Adopta</title>
     <style>
     body {
     font-family: Arial, sans-serif;
     background-color: #f3f3f3;
     margin: 0;
     padding: 20px;
+}
+h1{
+    color: #e491a8;
+}
+h2{
+    color: #FF8C69;
 }
 
 .titulo {
@@ -64,7 +64,7 @@
     }
 }
 </style>
-</head>
+
 
 
 <body>
@@ -76,12 +76,27 @@
             @foreach ($mascotas as $mascota)
                 <div class="tarjeta">
                     <img src="{{ asset('storage/' . $mascota->foto) }}" alt="Foto de {{ $mascota->nombre }}" class="foto-mascota">
+                    
                     <h2>{{ $mascota->nombre }}</h2>
                     <p><strong>Edad:</strong> {{ $mascota->edad }}</p>
-                    <p class="btn-info" style="cursor: default;">Más información</p>
+                    <a href="{{ route('adopta.show', $mascota->ID_mascota_adop) }}" class="btn-info">
+                     Más información</a>
+
                 </div>
         @endforeach
         </div>
-   
+        <a href="{{ url()->previous() }}" class="btn btn-secondary">Regresar</a>
+
+   @if(session('success'))
+<script>
+    Swal.fire({
+        title: '¡Solicitud enviada!',
+        text: 'Tu solicitud de adopción ha sido enviada con éxito.',
+        icon: 'success',
+        confirmButtonText: 'Aceptar',
+        confirmButtonColor: '#3085d6'
+    });
+</script>
+    @endif
 </body>
-</html>
+@endsection
